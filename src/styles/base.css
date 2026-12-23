@@ -1,0 +1,446 @@
+/* ---------------------------------------------------------------- tokens */
+:root {
+  --paper: #f5efe5;
+  --cream: #e9ddcc;
+  --ivory: #fbf7ee;
+  --rose: #c98f91;
+  --lavender: #c5b7d1;
+  --sage: #a9b7a0;
+  --ink: #51423c;
+  --plum: #645064;
+  --ink-soft: rgba(81, 66, 60, 0.72);
+  --ink-faint: rgba(81, 66, 60, 0.42);
+  --rule: rgba(81, 66, 60, 0.22);
+  --rule-faint: rgba(81, 66, 60, 0.12);
+
+  --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --hand: 'Caveat', 'Segoe Script', cursive;
+
+  --sheet-shadow: 0 26px 46px -34px rgba(64, 47, 40, 0.6);
+  --hard-shadow: 3px 3px 0 rgba(81, 66, 60, 0.09);
+  --ease: cubic-bezier(0.22, 0.8, 0.26, 1);
+}
+
+/* ---------------------------------------------------------------- reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* paper grain, very quiet */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.055;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+svg {
+  display: block;
+}
+
+::selection {
+  background: rgba(201, 143, 145, 0.32);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--plum);
+  outline-offset: 4px;
+}
+
+/* ---------------------------------------------------------------- shell */
+.site {
+  position: relative;
+  min-height: 100vh;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4vw, 58px);
+  display: flex;
+  flex-direction: column;
+}
+
+.stage-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.screen {
+  animation: screenIn 0.72s var(--ease) both;
+}
+
+@keyframes screenIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------- masthead */
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 0 14px;
+  border-bottom: 1px solid var(--rule-faint);
+  transition: opacity 0.5s ease;
+}
+
+.masthead.is-quiet {
+  opacity: 0.72;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  color: var(--ink);
+}
+
+.wordmark-mark {
+  color: var(--ink);
+  transform: translateY(1px);
+}
+
+.wordmark-text {
+  font-family: var(--serif);
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  letter-spacing: 0.055em;
+  line-height: 1.1;
+}
+
+.wordmark-text em {
+  font-style: italic;
+  color: var(--plum);
+  letter-spacing: 0.03em;
+}
+
+.masthead-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 3vw, 30px);
+}
+
+.masthead-meta {
+  font-size: 1.02rem;
+  color: var(--plum);
+  opacity: 0.72;
+  transform: rotate(-1.2deg);
+}
+
+.mailbox-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.76rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding: 8px 0;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.mailbox-link:hover {
+  color: var(--ink);
+  border-bottom-color: var(--rose);
+}
+
+.mailbox-count {
+  font-family: var(--hand);
+  font-size: 1.05rem;
+  letter-spacing: 0;
+  line-height: 1;
+  color: var(--plum);
+  border: 1px solid var(--rule);
+  padding: 1px 6px 3px;
+  transform: rotate(-3deg);
+}
+
+/* ---------------------------------------------------------------- type */
+.overline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.685rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.overline-rule {
+  display: inline-block;
+  width: clamp(22px, 3vw, 42px);
+  height: 1px;
+  background: var(--rose);
+  opacity: 0.8;
+}
+
+.display {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.65rem, 5.1vw, 4.85rem);
+  line-height: 0.99;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+  margin-top: clamp(18px, 2.4vw, 30px);
+  text-wrap: balance;
+}
+
+.display-accent {
+  display: inline-block;
+  position: relative;
+  font-style: italic;
+  color: var(--plum);
+  padding-bottom: 0.06em;
+}
+
+.display-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.06em;
+  width: 100%;
+  height: 10px;
+  overflow: visible;
+}
+
+.display-small {
+  font-size: clamp(2.15rem, 3.5vw, 3.35rem);
+  line-height: 1.04;
+  margin-top: 14px;
+}
+
+.lede {
+  max-width: 44ch;
+  margin-top: clamp(18px, 2vw, 26px);
+  font-size: clamp(0.94rem, 1.05vw, 1.02rem);
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+.hand {
+  font-family: var(--hand);
+}
+
+.overline + .display {
+  margin-top: clamp(16px, 2vw, 26px);
+}
+
+/* ---------------------------------------------------------------- cta */
+.cta-paper {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 260px;
+  padding: 15px 20px 13px;
+  background: var(--cream);
+  border: 1px solid rgba(81, 66, 60, 0.5);
+  box-shadow: var(--hard-shadow);
+  text-align: left;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.35s ease;
+}
+
+.cta-paper:hover {
+  transform: translate(-1px, -3px) rotate(-0.4deg);
+  box-shadow: 5px 6px 0 rgba(81, 66, 60, 0.12);
+  background: #ecdfcd;
+}
+
+.cta-paper:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 rgba(81, 66, 60, 0.14);
+}
+
+.cta-paper:disabled,
+.cta-paper[aria-disabled='true'] {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.cta-top {
+  font-family: var(--serif);
+  font-size: 1.16rem;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.cta-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.585rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.cta-dots {
+  flex: 1;
+  min-width: 18px;
+  border-top: 1px dotted rgba(81, 66, 60, 0.45);
+}
+
+.cta-small {
+  min-width: 230px;
+}
+
+.cta-small .cta-top {
+  font-size: 1.08rem;
+}
+
+.text-link {
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: rgba(81, 66, 60, 0.3);
+  text-underline-offset: 4px;
+  padding: 6px 0;
+  transition: color 0.25s ease, text-decoration-color 0.25s ease;
+}
+
+.text-link:hover {
+  color: var(--plum);
+  text-decoration-color: var(--rose);
+}
+
+/* ---------------------------------------------------------------- wipe */
+.wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.wipe span {
+  position: absolute;
+  inset: 0;
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: wipeTravel 0.95s cubic-bezier(0.72, 0, 0.28, 1) forwards;
+}
+
+.wipe span::after {
+  content: 'one moment, please';
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  color: var(--plum);
+  opacity: 0;
+  transform: rotate(-2deg);
+  animation: wipeNote 0.95s ease forwards;
+}
+
+@keyframes wipeTravel {
+  0% {
+    transform: translateY(101%);
+  }
+  42% {
+    transform: translateY(0);
+  }
+  56% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-101%);
+  }
+}
+
+@keyframes wipeNote {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  42%,
+  56% {
+    opacity: 0.75;
+  }
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- motion prefs */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .wipe span,
+  .wipe span::after {
+    animation-duration: 0.3s !important;
+  }
+
+  .screen {
+    animation: none;
+  }
+}

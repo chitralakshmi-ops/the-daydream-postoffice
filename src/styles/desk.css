@@ -1,0 +1,346 @@
+/* ---------------------------------------------------------------- letter desk */
+.desk {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(26px, 4vw, 44px);
+  padding: clamp(26px, 4.4vh, 52px) 0 42px;
+  min-height: calc(100vh - 130px);
+}
+
+.desk-heading {
+  position: relative;
+  max-width: 58rem;
+}
+
+.desk-lede {
+  max-width: 46ch;
+}
+
+.desk-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 1.15rem;
+  color: var(--plum);
+  opacity: 0.8;
+  transform: rotate(-1.4deg);
+  transform-origin: left center;
+}
+
+.slip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 26px);
+  padding: 4px 2px 10px;
+}
+
+.slip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 216px;
+  padding: 18px 20px 14px;
+  text-align: left;
+  background: #efe5d6;
+  border: 1px solid rgba(81, 66, 60, 0.32);
+  box-shadow: 2px 3px 0 rgba(81, 66, 60, 0.06);
+  transform: translateY(var(--shift, 0)) rotate(var(--rot, 0deg));
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), background 0.4s ease,
+    border-color 0.4s ease;
+  animation: slipIn 0.6s var(--ease) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.slip::before {
+  /* faint fold across the paper */
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52%;
+  height: 1px;
+  background: rgba(81, 66, 60, 0.06);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.slip:nth-child(2),
+.slip:nth-child(5) {
+  --shift: 12px;
+}
+
+.slip:nth-child(3),
+.slip:nth-child(6) {
+  --shift: 4px;
+}
+
+.slip:hover {
+  transform: translateY(-4px) rotate(0deg);
+  background: #f3eadc;
+  box-shadow: 4px 8px 0 rgba(81, 66, 60, 0.09);
+  border-color: rgba(81, 66, 60, 0.45);
+  z-index: 2;
+}
+
+.slip:hover::before {
+  opacity: 1;
+}
+
+.slip.is-chosen {
+  background: var(--ivory);
+  border-color: rgba(100, 80, 100, 0.55);
+  box-shadow: 5px 9px 0 rgba(100, 80, 100, 0.12);
+  transform: translateY(-7px) rotate(-0.6deg);
+  z-index: 3;
+}
+
+.slip.is-chosen::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(201, 143, 145, 0.4);
+  pointer-events: none;
+}
+
+.slip-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.slip-no {
+  font-size: 0.58rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding-top: 4px;
+}
+
+.slip .motif {
+  opacity: 0.85;
+  transition: transform 0.5s var(--ease);
+}
+
+.slip:hover .motif {
+  transform: rotate(-5deg) scale(1.04);
+}
+
+.slip.is-chosen .motif {
+  opacity: 1;
+}
+
+.slip-label {
+  font-family: var(--serif);
+  font-size: clamp(1.24rem, 1.6vw, 1.42rem);
+  line-height: 1.18;
+  letter-spacing: 0.004em;
+  color: var(--ink);
+  max-width: 20ch;
+}
+
+.slip-note {
+  font-size: 1.12rem;
+  line-height: 1.2;
+  color: var(--plum);
+  opacity: 0.78;
+}
+
+.slip-rule {
+  margin-top: auto;
+  border-top: 1px dotted rgba(81, 66, 60, 0.34);
+}
+
+.slip-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 22px;
+}
+
+.slip-stamp {
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.slip.is-chosen .slip-stamp {
+  color: var(--rose);
+}
+
+.slip-tick {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(81, 66, 60, 0.24);
+  color: transparent;
+  transform: scale(0.9);
+  transition: color 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease), background 0.3s ease;
+}
+
+.slip-tick.is-on {
+  color: var(--ivory);
+  background: var(--plum);
+  border-color: var(--plum);
+  transform: scale(1) rotate(-4deg);
+}
+
+/* foot */
+.desk-foot {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule-faint);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.desk-foot-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.dots-deco {
+  opacity: 0.65;
+}
+
+.desk-continue {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.desk-chosen-note {
+  font-size: 1.14rem;
+  color: var(--plum);
+  opacity: 0.45;
+  transform: rotate(-1deg);
+  max-width: 20ch;
+  line-height: 1.15;
+  transition: opacity 0.4s ease;
+}
+
+.desk-continue.is-live .desk-chosen-note {
+  opacity: 0.9;
+}
+
+/* animation */
+@keyframes slipIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) rotate(calc(var(--rot, 0deg) * 2));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(var(--shift, 0)) rotate(var(--rot, 0deg));
+  }
+}
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width: 1000px) {
+  .slip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .slip:nth-child(2),
+  .slip:nth-child(5) {
+    --shift: 0px;
+  }
+
+  .slip:nth-child(3),
+  .slip:nth-child(6) {
+    --shift: 0px;
+  }
+
+  .slip {
+    min-height: 198px;
+  }
+}
+
+@media (max-width: 860px) {
+  .desk {
+    min-height: 0;
+  }
+
+  .desk-note {
+    margin-top: 14px;
+  }
+
+  .desk-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .desk-continue {
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .desk-chosen-note {
+    max-width: 14ch;
+  }
+}
+
+@media (max-width: 640px) {
+  .slip-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .slip {
+    min-height: 0;
+    padding: 16px 18px 12px;
+    transform: rotate(var(--rot, 0deg));
+  }
+
+  .slip:nth-child(2n) {
+    --rot: 0.5deg;
+  }
+
+  .slip-label {
+    max-width: none;
+    font-size: 1.22rem;
+  }
+
+  .slip .motif {
+    width: 38px;
+    height: 38px;
+  }
+
+  .desk-continue {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .desk-chosen-note {
+    max-width: none;
+  }
+
+  .desk-foot-left {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .desk-foot-left .dots-deco {
+    display: none;
+  }
+
+  .desk-note {
+    font-size: 1.05rem;
+  }
+}
